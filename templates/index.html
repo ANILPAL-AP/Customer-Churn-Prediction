@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Churn Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Customer Churn Prediction</h1>
+            <p>AI-powered Customer Retention Analysis</p>
+        </div>
+        <div class="header-icon">📊</div>
+    </header>
+
+    <main>
+
+        {% if prediction %}
+        <section class="result-card
+            {% if prediction == 'Customer Likely to Churn' %}
+                danger
+            {% else %}
+                success
+            {% endif %}">
+
+            <h2>Prediction Result</h2>
+
+            <h3>{{ prediction }}</h3>
+
+            <p>Churn Probability</p>
+
+            <div class="progress">
+                <div class="progress-fill"
+                     style="width: {{ probability }}%">
+                </div>
+            </div>
+
+            <h2>{{ probability }}%</h2>
+
+        </section>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <section class="form-card">
+
+            <div class="section-heading">
+                <h2>Customer Information</h2>
+                <p>Enter customer details below for churn prediction.</p>
+            </div>
+
+            <form action="/predict" method="POST">
+
+                <h3 class="form-section">Personal Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Gender</label>
+                        <select name="gender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Senior Citizen</label>
+                        <select name="SeniorCitizen">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Partner</label>
+                        <select name="Partner">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Dependents</label>
+                        <select name="Dependents">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <h3 class="form-section">Services Information</h3>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Tenure (Months)</label>
+                        <input type="number" name="tenure"
+                               min="0" max="72" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Phone Service</label>
+                        <select name="PhoneService">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Multiple Lines</label>
+                        <select name="MultipleLines">
+                            <option>No</option>
+                            <option>Yes</option>
+                            <option>No phone service</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Internet Service</label>
+                        <select name="InternetService">
+                            <option>DSL</option>
+                            <option>Fiber optic</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                    {% for field in [
+                        ('OnlineSecurity', 'Online Security'),
+                        ('OnlineBackup', 'Online Backup'),
+                        ('DeviceProtection', 'Device Protection'),
+                        ('TechSupport', 'Tech Support'),
+                        ('StreamingTV', 'Streaming TV'),
+                        ('StreamingMovies', 'Streaming Movies')
+                    ] %}
+
+                    <div class="field">
+                        <label>{{ field[1] }}</label>
+                        <select name="{{ field[0] }}">
+                            <option>Yes</option>
+                            <option>No</option>
+                            <option>No internet service</option>
+                        </select>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <h3 class="form-section">Billing Information</h3>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Contract</label>
+                        <select name="Contract">
+                            <option>Month-to-month</option>
+                            <option>One year</option>
+                            <option>Two year</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Paperless Billing</label>
+                        <select name="PaperlessBilling">
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Payment Method</label>
+                        <select name="PaymentMethod">
+                            <option>Electronic check</option>
+                            <option>Mailed check</option>
+                            <option>Bank transfer (automatic)</option>
+                            <option>Credit card (automatic)</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Monthly Charges</label>
+                        <input type="number" step="0.01"
+                               name="MonthlyCharges" min="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Total Charges</label>
+                        <input type="number" step="0.01"
+                               name="TotalCharges" min="0" required>
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">Predict Customer Churn</button>
+                    <button type="reset" class="reset-btn">Reset Form</button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Customer Churn Prediction | Machine Learning Project
+    </footer>
+
+</div>
+
+</body>
+</html>
