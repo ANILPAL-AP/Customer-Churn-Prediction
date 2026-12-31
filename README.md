@@ -1,120 +1,105 @@
-# Telecom Customer Churn Prediction
-
-A Machine Learning Based Web Application to Predict Customer Churn in the Telecom Industry.
+# Telecom Customer Churn Prediction System
 
 ## Project Overview
+Telecom Customer Churn Prediction is a web-based application developed using Python, Flask, MySQL, HTML, CSS, JavaScript, and Machine Learning.
 
-Telecom Customer Churn Prediction is a machine learning project that predicts whether a customer is likely to leave a telecom service provider.
-
-The project uses a trained Random Forest classification model and a Flask-based web application to generate churn predictions based on customer information.
+The system predicts whether a telecom customer is likely to leave the service and helps administrators monitor customer churn risk.
 
 ## Features
 
-- Customer information input form
-- Machine Learning based churn prediction
-- Churn probability calculation
-- Customer risk indication
-- Simple and user-friendly interface
-- No database required
+### Customer Module
+- Customer Registration and Login
+- Secure Password Hashing
+- Customer Dashboard
+- Profile Management
+- Churn Prediction
+- Prediction Result and Risk Analysis
+
+### Admin Module
+- Secure Admin Login
+- Admin Dashboard
+- Customer Management
+- Activate and Deactivate Customer Accounts
+- Churn Monitoring
+- Bulk Customer Churn Prediction
+- Churn Risk Analysis and Visualization
 
 ## Technologies Used
-
 - Python
 - Flask
-- Scikit-learn
+- MySQL
+- HTML5
+- CSS3
+- JavaScript
+- Chart.js
 - Pandas
 - NumPy
-- HTML
-- CSS
+- Scikit-learn
 - Joblib
 
-## Machine Learning Model
-
-**Algorithm:** Random Forest Classifier
-
-The model is trained using a Telecom Customer Churn dataset.
-
-### Model Performance
-
-| Metric | Score |
-|---|---:|
-| Accuracy | 75.39% |
-| Precision (Churn) | 52.57% |
-| Recall (Churn) | 71.70% |
-| F1-Score (Churn) | 60.66% |
-
 ## Project Structure
+- `app.py` – Main Flask application
+- `config.py` – Application configuration
+- `database.py` – Database connection
+- `model/` – Trained ML model
+- `static/` – CSS and JavaScript files
+- `templates/` – HTML templates
+- `requirements.txt` – Python dependencies
 
-```text
-Customer_Churn_Prediction/
-│
-├── model/
-│   └── churn_model.pkl
-│
-├── templates/
-│   └── index.html
-│
-├── static/
-│   └── style.css
-│
-├── app.py
-├── requirements.txt
-└── .gitignore
-```
+## Installation
 
-## Installation and Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ANILPAL-AP/Customer-Churn-Prediction.git
+   ```
 
-### 1. Clone the Repository
+2. Open the project directory:
+   ```bash
+   cd Customer-Churn-Prediction
+   ```
 
-```bash
-git clone https://github.com/ANILPAL-AP/Customer-Churn-Prediction.git
-```
+3. Create a virtual environment:
+   ```bash
+   python -m venv venv
+   ```
 
-### 2. Open Project Directory
+4. Activate the environment:
+   ```bash
+   venv\Scripts\activate
+   ```
 
-```bash
-cd Customer-Churn-Prediction
-```
+5. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### 3. Install Dependencies
+6. Configure the required environment variables in a `.env` file.
 
-```bash
-pip install -r requirements.txt
-```
+7. Run the application:
+   ```bash
+   python app.py
+   ```
 
-### 4. Run the Application
+## Environment Variables
 
-```bash
-python app.py
-```
+Configure these variables before running the application:
 
-### 5. Open in Browser
+- `SECRET_KEY`
+- `DB_HOST`
+- `DB_USER`
+- `DB_PASSWORD`
+- `DB_NAME`
+- `DB_PORT`
 
-```text
-http://127.0.0.1:5000
-```
-
-## How It Works
-
-1. Enter customer details.
-2. Submit the information.
-3. The Flask application processes the input.
-4. The trained Random Forest model predicts customer churn.
-5. The application displays the prediction and probability.
-
-## Future Improvements
-
-- Improve model performance.
-- Add customer data storage.
-- Develop an analytics dashboard.
-- Compare different machine learning algorithms.
+## Deployment
+The application can be deployed using Render with a remotely accessible MySQL database.
 
 ## Disclaimer
+Churn predictions are machine learning-based estimates and should not be treated as guaranteed customer behavior.
 
-This project is developed for educational and demonstration purposes only. Predictions are estimates based on the training dataset and are not guaranteed real-world outcomes.
+## Developer
+**Anil Kumar Pal**
 
-## Author
+B.Tech – Computer Science Engineering
 
-Developed as a College Minor Project.
-
-**Project:** Telecom Customer Churn Prediction
+AKS University, Satna
