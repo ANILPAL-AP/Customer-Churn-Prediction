@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Monitoring | Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Churn Monitoring</h1>
+            <p>Monitor customer churn predictions and risk levels</p>
+        </div>
+        <div class="header-icon">📊</div>
+    </header>
+    <main>
+        <section class="form-card">
+<form method="POST"
+      action="{{ url_for('admin_run_all_predictions') }}"
+      onsubmit="return confirm('Run churn prediction for all customers?');">
+
+    <div class="button-group">
+        <button type="submit">
+            Run Prediction for All Customers
+        </button>
+    </div>
+
+</form>
+
+            <div class="section-heading">
+                <h2>Customer Churn Records</h2>
+                <p>ML-based customer churn prediction history.</p>
+            </div>
+
+            <form method="GET"
+                  action="{{ url_for('admin_churn') }}">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Search Customer</label>
+                        <input type="text"
+                               name="search"
+                               value="{{ search }}"
+                               placeholder="Name, email or customer ID">
+                    </div>
+
+                    <div class="field">
+                        <label>Risk Level</label>
+                        <select name="risk">
+                            <option value="">All Risks</option>
+                            <option value="High"
+                                {% if risk == 'High' %}selected{% endif %}>
+                                High
+                            </option>
+                            <option value="Medium"
+                                {% if risk == 'Medium' %}selected{% endif %}>
+                                Medium
+                            </option>
+                            <option value="Low"
+                                {% if risk == 'Low' %}selected{% endif %}>
+                                Low
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">Apply Filter</button>
+                </div>
+
+            </form>
+
+            {% if predictions %}
+
+            <div style="overflow-x:auto; margin-top:25px;">
+
+                <table style="width:100%; border-collapse:collapse;">
+
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Customer Name</th>
+                            <th>Prediction</th>
+                            <th>Probability</th>
+                            <th>Risk Level</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in predictions %}
+                        <tr>
+
+                            <td>{{ item.customer_code }}</td>
+
+                            <td>{{ item.full_name }}</td>
+
+                            <td>{{ item.churn_prediction }}</td>
+
+                            <td>
+                                {{ item.churn_probability }}%
+                            </td>
+
+                            <td>
+                                {{ item.risk_level }}
+                            </td>
+
+                            <td>
+                                {{ item.created_at }}
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <p style="margin-top:20px;">
+                No churn prediction records found.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+        <div class="button-group">
+            <a href="{{ url_for('admin_dashboard') }}">
+                <button type="button" class="reset-btn">
+                    Back to Dashboard
+                </button>
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        Telecom Customer Churn Prediction System
+    </footer>
+
+</div>
+</body>
+</html>

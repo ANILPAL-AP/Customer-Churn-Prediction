@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Telecom Profile</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Complete Your Telecom Profile</h1>
+            <p>Enter your current telecom service details.</p>
+        </div>
+        <div class="header-icon">📱</div>
+    </header>
+
+    <main>
+        <section class="form-card">
+
+            <form method="POST"
+                  action="{{ url_for('customer_profile') }}">
+
+                <div class="section-heading">
+                    <h2>Personal Information</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Senior Citizen</label>
+                        <select name="SeniorCitizen" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Partner</label>
+                        <select name="Partner" required>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Dependents</label>
+                        <select name="Dependents" required>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <h2>Phone Services</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Phone Service</label>
+                        <select name="PhoneService" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Multiple Lines</label>
+                        <select name="MultipleLines" required>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No phone service">No phone service</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <h2>Internet Services</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Internet Service</label>
+                        <select name="InternetService" required>
+                            <option value="DSL">DSL</option>
+                            <option value="Fiber optic">Fiber optic</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Online Security</label>
+                        <select name="OnlineSecurity" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="No internet service">No internet service</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Online Backup</label>
+                        <select name="OnlineBackup" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="No internet service">No internet service</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Device Protection</label>
+                        <select name="DeviceProtection" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="No internet service">No internet service</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Tech Support</label>
+                        <select name="TechSupport" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="No internet service">No internet service</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Streaming TV</label>
+                        <select name="StreamingTV" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="No internet service">No internet service</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Streaming Movies</label>
+                        <select name="StreamingMovies" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="No internet service">No internet service</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <h2>Subscription Details</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Tenure (Months)</label>
+                        <input type="number" name="tenure"
+                               min="0" max="100" required>
+                    </div>
+
+                    <div>
+                        <label>Contract</label>
+                        <select name="Contract" required>
+                            <option value="Month-to-month">Month-to-month</option>
+                            <option value="One year">One year</option>
+                            <option value="Two year">Two year</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Monthly Charges (₹)</label>
+                        <input type="number" name="MonthlyCharges"
+                               min="0" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label>Total Charges (₹)</label>
+                        <input type="number" name="TotalCharges"
+                               min="0" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label>Paperless Billing</label>
+                        <select name="PaperlessBilling" required>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Payment Method</label>
+                        <select name="PaymentMethod" required>
+                            <option value="Electronic check">Electronic check</option>
+                            <option value="Mailed check">Mailed check</option>
+                            <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                            <option value="Credit card (automatic)">Credit card (automatic)</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">Save Telecom Profile</button>
+                    <a href="{{ url_for('customer_dashboard') }}">
+                        <button type="button" class="reset-btn">
+                            Back to Dashboard
+                        </button>
+                    </a>
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+
+    <footer>Telecom Customer Churn Prediction System</footer>
+
+</div>
+
+</body>
+</html>

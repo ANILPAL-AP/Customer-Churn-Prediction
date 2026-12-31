@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Telecom Churn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div>
+                <h1>Welcome, {{ customer.full_name }}</h1>
+                <p>Telecom Customer Dashboard</p>
+            </div>
+            <div class="header-icon">📱</div>
+        </header>
+        <main>
+            <!-- Account Details -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>My Account</h2>
+                    <p>Your registered customer information.</p>
+                </div>
+                <div class="form-grid">
+                    <div><strong>Customer ID</strong><p>{{ customer.customer_code }}</p></div>
+                    <div><strong>Email</strong><p>{{ customer.email }}</p></div>
+                    <div><strong>Mobile Number</strong><p>{{ customer.mobile_number }}</p></div>
+                    <div><strong>City</strong><p>{{ customer.city }}</p></div>
+                    <div><strong>Gender</strong><p>{{ customer.gender }}</p></div>
+                    <div><strong>Age</strong><p>{{ customer.age }}</p></div>
+                </div>
+            </section>
+
+            <!-- Subscription Details -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>My Subscription</h2>
+                    <p>Your current telecom plan details.</p>
+                </div>
+                {% if subscription %}
+                <div class="form-grid">
+                    <div><strong>Contract</strong><p>{{ subscription.contract }}</p></div>
+                    <div><strong>Tenure</strong><p>{{ subscription.tenure }} Months</p></div>
+                    <div><strong>Monthly Charges</strong><p>₹{{ subscription.monthly_charges }}</p></div>
+                    <div><strong>Total Charges</strong><p>₹{{ subscription.total_charges }}</p></div>
+                    <div><strong>Payment Method</strong><p>{{ subscription.payment_method }}</p></div>
+                </div>
+                {% else %}
+                <p>Subscription details are not available yet.</p>
+                {% endif %}
+            </section>
+
+            <!-- Services -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>My Services</h2>
+                    <p>Telecom services currently linked to your account.</p>
+                </div>
+                {% if services %}
+                <div class="form-grid">
+                    <div><strong>Phone Service</strong><p>{{ services.phone_service }}</p></div>
+                    <div><strong>Multiple Lines</strong><p>{{ services.multiple_lines }}</p></div>
+                    <div><strong>Internet Service</strong><p>{{ services.internet_service }}</p></div>
+                    <div><strong>Online Security</strong><p>{{ services.online_security }}</p></div>
+                    <div><strong>Online Backup</strong><p>{{ services.online_backup }}</p></div>
+                    <div><strong>Device Protection</strong><p>{{ services.device_protection }}</p></div>
+                    <div><strong>Tech Support</strong><p>{{ services.tech_support }}</p></div>
+                    <div><strong>Streaming TV</strong><p>{{ services.streaming_tv }}</p></div>
+                    <div><strong>Streaming Movies</strong><p>{{ services.streaming_movies }}</p></div>
+                </div>
+                {% else %}
+                <p>Service details are not available yet.</p>
+                {% endif %}
+            </section>
+
+            <!-- Manage Profile -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>Manage Telecom Profile</h2>
+                    <p>Update your current telecom services and subscription details.</p>
+                </div>
+                <div class="button-group">
+                    <a href="{{ url_for('customer_profile') }}"><button type="button">Complete / Update My Profile</button></a>
+                </div>
+            </section>
+
+            <div class="button-group">
+                <a href="{{ url_for('customer_logout') }}"><button type="button" class="reset-btn">Logout</button></a>
+            </div>
+        </main>
+        <footer>Telecom Customer Churn Prediction System</footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Telecom Churn System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Telecom Admin Portal</h1>
+            <p>Customer Churn Management System</p>
+        </div>
+        <div class="header-icon">🛡️</div>
+    </header>
+
+    <main>
+        <section class="form-card">
+
+            <div class="section-heading">
+                <h2>Administrator Login</h2>
+                <p>Login with your authorized admin credentials.</p>
+            </div>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('admin_login') }}">
+
+                <div class="field">
+                    <label>Username</label>
+                    <input type="text" name="username"
+                           placeholder="Enter admin username" required>
+                </div>
+
+                <br>
+
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Enter admin password" required>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">Admin Login</button>
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+
+    <footer>Telecom Customer Churn Prediction System | Admin Panel</footer>
+
+</div>
+
+</body>
+</html>

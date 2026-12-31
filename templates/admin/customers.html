@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Customers | Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Customer Management</h1>
+            <p>View and manage telecom customers</p>
+        </div>
+        <div class="header-icon">👥</div>
+    </header>
+
+    <main>
+
+        <section class="form-card">
+
+            <div class="section-heading">
+                <h2>Registered Customers</h2>
+                <p>Search and manage customer accounts.</p>
+            </div>
+
+            <form method="GET"
+                  action="{{ url_for('admin_customers') }}">
+
+                <div class="field">
+                    <label>Search Customer</label>
+                    <input type="text" name="search"
+                           value="{{ search }}"
+                           placeholder="Search by name, email or mobile">
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">Search</button>
+                    <a href="{{ url_for('admin_customers') }}">
+                        <button type="button" class="reset-btn">
+                            Clear
+                        </button>
+                    </a>
+                </div>
+
+            </form>
+
+            {% if customers %}
+
+            <div style="overflow-x:auto; margin-top:25px;">
+
+                <table style="width:100%; border-collapse:collapse;">
+
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for customer in customers %}
+                        <tr>
+                            <td>{{ customer.customer_code }}</td>
+                            <td>{{ customer.full_name }}</td>
+                            <td>{{ customer.email }}</td>
+                            <td>{{ customer.mobile_number }}</td>
+
+                            <td>
+                                {{ 'Active' if customer.account_status == 'active' else 'Inactive' }}
+                            </td>
+
+                            <td>
+                                <form method="POST"
+                                      action="{{ url_for('admin_toggle_customer', customer_id=customer.customer_id) }}">
+
+                                    <button type="submit">
+                    {{ 'Deactivate' if customer.account_status == 'active' else 'Activate' }}
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+                <p style="margin-top:20px;">
+                    No customers found.
+                </p>
+            {% endif %}
+
+        </section>
+
+        <div class="button-group">
+            <a href="{{ url_for('admin_dashboard') }}">
+                <button type="button" class="reset-btn">
+                    Back to Dashboard
+                </button>
+            </a>
+        </div>
+
+    </main>
+
+    <footer>Telecom Customer Churn Prediction System</footer>
+
+</div>
+
+</body>
+</html>

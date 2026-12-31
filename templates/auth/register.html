@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration | Telecom Churn System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Telecom Customer Portal</h1>
+            <p>Create your customer account</p>
+        </div>
+        <div class="header-icon">📱</div>
+    </header>
+
+    <main>
+        <section class="form-card">
+
+            <div class="section-heading">
+                <h2>Customer Registration</h2>
+                <p>Enter your personal details to register.</p>
+            </div>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('customer_register') }}">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name"
+                               placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Email Address</label>
+                        <input type="email" name="email"
+                               placeholder="Enter email" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Mobile Number</label>
+                        <input type="tel" name="mobile_number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               placeholder="10 digit mobile number"
+                               required>
+                    </div>
+
+                    <div class="field">
+                        <label>Gender</label>
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Age</label>
+                        <input type="number" name="age"
+                               min="18" max="100" required>
+                    </div>
+
+                    <div class="field">
+                        <label>City</label>
+                        <input type="text" name="city"
+                               placeholder="Enter city" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Password</label>
+                        <input type="password" name="password"
+                               minlength="8"
+                               placeholder="Minimum 8 characters"
+                               required>
+                    </div>
+
+                    <div class="field">
+                        <label>Confirm Password</label>
+                        <input type="password" name="confirm_password"
+                               minlength="8"
+                               placeholder="Confirm password"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">Create Account</button>
+                </div>
+
+            </form>
+
+            <p style="text-align:center; margin-top:20px;">
+                Already registered?
+                <a href="{{ url_for('customer_login') }}">Login Here</a>
+            </p>
+
+        </section>
+    </main>
+
+    <footer>Telecom Customer Churn Prediction System</footer>
+
+</div>
+
+</body>
+</html>

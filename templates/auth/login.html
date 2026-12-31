@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login | Telecom Churn System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>Telecom Customer Portal</h1>
+            <p>Login to manage your account</p>
+        </div>
+        <div class="header-icon">📱</div>
+    </header>
+
+    <main>
+        <section class="form-card">
+
+            <div class="section-heading">
+                <h2>Customer Login</h2>
+                <p>Enter your registered email and password.</p>
+            </div>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            {% if success %}
+            <div class="success-message">{{ success }}</div>
+            {% endif %}
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="{{ 'success-message' if category == 'success' else 'error' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- Customer Login Form -->
+            <form method="POST"
+                  action="{{ url_for('customer_login') }}">
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+                <br>
+
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit">Customer Login</button>
+                </div>
+
+            </form>
+
+            <!-- Customer Registration -->
+            <p style="text-align:center; margin-top:20px;">
+                New customer?
+                <a href="{{ url_for('customer_register') }}">
+                    Create Account
+                </a>
+            </p>
+
+            <hr style="margin:25px 0;">
+
+            <!-- Admin Login -->
+            <div class="section-heading"
+                 style="text-align:center;">
+
+                <h2>Admin Portal</h2>
+
+                <p>
+                    Are you an administrator?
+                    Login to manage customers and monitor churn.
+                </p>
+
+            </div>
+
+            <div class="button-group">
+                <a href="{{ url_for('admin_login') }}">
+                    <button type="button" class="reset-btn">
+                        Admin Login
+                    </button>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        Telecom Customer Churn Prediction System
+    </footer>
+
+</div>
+
+</body>
+</html>
