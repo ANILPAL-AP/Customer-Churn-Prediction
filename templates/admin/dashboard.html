@@ -5,236 +5,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Telecom Churn System</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
-
-<div class="dashboard">
-
-    <header class="header">
-        <div>
-            <h1>Admin Dashboard</h1>
-            <p>Welcome, {{ session.get('admin_name', 'Administrator') }}</p>
-        </div>
-        <div class="header-icon">👨‍💼</div>
-    </header>
-
-    <main>
-
-        <!-- System Overview -->
-        <section class="form-card">
-            <div class="section-heading">
-                <h2>System Overview</h2>
-                <p>Telecom customer statistics and prediction overview.</p>
+    <div class="dashboard">
+        <header class="header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome, {{ session.get('admin_name', 'Administrator') }}</p>
             </div>
-
-            <div class="stats-grid">
-
-                <div class="stat-card">
-                    <h3>Total Customers</h3>
-                    <h2>{{ total_customers }}</h2>
+            <div class="header-icon">👨‍💼</div>
+        </header>
+        <main>
+            <!-- System Overview -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>System Overview</h2>
+                    <p>Telecom customer statistics and prediction overview.</p>
                 </div>
-
-                <div class="stat-card">
-                    <h3>Active Customers</h3>
-                    <h2>{{ active_customers }}</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Customers</h3>
+                        <h2>{{ total_customers }}</h2>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Customers</h3>
+                        <h2>{{ active_customers }}</h2>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Inactive Customers</h3>
+                        <h2>{{ inactive_customers }}</h2>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Predictions</h3>
+                        <h2>{{ total_predictions }}</h2>
+                    </div>
                 </div>
+            </section>
 
-                <div class="stat-card">
-                    <h3>Inactive Customers</h3>
-                    <h2>{{ inactive_customers }}</h2>
+            <!-- Management -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>Management</h2>
+                    <p>Manage customers and monitor churn predictions.</p>
                 </div>
-
-                <div class="stat-card">
-                    <h3>Total Predictions</h3>
-                    <h2>{{ total_predictions }}</h2>
+                <div class="button-group">
+                    <a href="{{ url_for('admin_churn') }}"><button type="button">Churn Monitoring</button></a>
+                    <a href="{{ url_for('admin_customers') }}"><button type="button">Manage Customers</button></a>
+                    <a href="{{ url_for('admin_logout') }}"><button type="button" class="reset-btn">Admin Logout</button></a>
                 </div>
+            </section>
 
-            </div>
-        </section>
-
-
-        <!-- Management -->
-        <section class="form-card">
-            <div class="section-heading">
-                <h2>Management</h2>
-                <p>Manage customers and monitor churn predictions.</p>
-            </div>
-
-            <div class="button-group">
-
-                <a href="{{ url_for('admin_churn') }}">
-                    <button type="button">Churn Monitoring</button>
-                </a>
-
-                <a href="{{ url_for('admin_customers') }}">
-                    <button type="button">Manage Customers</button>
-                </a>
-
-                <a href="{{ url_for('admin_logout') }}">
-                    <button type="button" class="reset-btn">
-                        Admin Logout
-                    </button>
-                </a>
-
-            </div>
-        </section>
-
-
-        <!-- Churn Prediction Summary -->
-        <section class="form-card">
-
-            <div class="section-heading">
-                <h2>Churn Prediction Summary</h2>
-                <p>Latest churn prediction results for each customer.</p>
-            </div>
-
-            <div class="stats-grid">
-
-                <div class="stat-card">
-                    <h3>Churn Yes</h3>
-                    <h2>{{ churn_yes }}</h2>
-                    <p>Predicted to leave</p>
+            <!-- Churn Prediction Summary -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>Churn Prediction Summary</h2>
+                    <p>Latest churn prediction results for each customer.</p>
                 </div>
-
-                <div class="stat-card">
-                    <h3>Churn No</h3>
-                    <h2>{{ churn_no }}</h2>
-                    <p>Predicted to stay</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Churn Yes</h3>
+                        <h2>{{ churn_yes }}</h2>
+                        <p>Predicted to leave</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Churn No</h3>
+                        <h2>{{ churn_no }}</h2>
+                        <p>Predicted to stay</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Overall Churn Rate</h3>
+                        <h2>{{ churn_rate }}%</h2>
+                        <p>Predicted churn percentage</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Predicted Customers</h3>
+                        <h2>{{ total_churn_customers }}</h2>
+                        <p>Customers with latest prediction</p>
+                    </div>
                 </div>
+            </section>
 
-                <div class="stat-card">
-                    <h3>Overall Churn Rate</h3>
-                    <h2>{{ churn_rate }}%</h2>
-                    <p>Predicted churn percentage</p>
+            <!-- Churn Risk Analysis -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>Churn Risk Analysis</h2>
+                    <p>Latest customer churn risk distribution.</p>
                 </div>
-
-                <div class="stat-card">
-                    <h3>Predicted Customers</h3>
-                    <h2>{{ total_churn_customers }}</h2>
-                    <p>Customers with latest prediction</p>
+                {% set high_risk = risk_counts.get('High', 0) %}
+                {% set medium_risk = risk_counts.get('Medium', 0) %}
+                {% set low_risk = risk_counts.get('Low', 0) %}
+                {% set total_risk = high_risk + medium_risk + low_risk %}
+                <div style="max-width: 450px; margin: auto;">
+                    <canvas id="churnRiskChart" data-risk='{{ [high_risk, medium_risk, low_risk]|tojson }}'></canvas>
                 </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Churn Risk Analysis -->
-        <section class="form-card">
-
-            <div class="section-heading">
-                <h2>Churn Risk Analysis</h2>
-                <p>Latest customer churn risk distribution.</p>
-            </div>
-
-            {% set total_risk = risk_counts['High'] + risk_counts['Medium'] + risk_counts['Low'] %}
-
-            <div style="max-width: 450px; margin: auto;">
-                <canvas
-                    id="churnRiskChart"
-                    data-risk='{{ [risk_counts["High"], risk_counts["Medium"], risk_counts["Low"]]|tojson }}'>
-                </canvas>
-            </div>
-
-            <div class="stats-grid">
-
-                <div class="stat-card">
-                    <h3>High Risk</h3>
-                    <h2>{{ risk_counts['High'] }}</h2>
-                    <p>
-                        {{ ((risk_counts['High'] / total_risk * 100)|round(1)) if total_risk > 0 else 0 }}%
-                    </p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>High Risk</h3>
+                        <h2>{{ high_risk }}</h2>
+                        <p>{{ ((high_risk / total_risk * 100)|round(1)) if total_risk > 0 else 0 }}%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Medium Risk</h3>
+                        <h2>{{ medium_risk }}</h2>
+                        <p>{{ ((medium_risk / total_risk * 100)|round(1)) if total_risk > 0 else 0 }}%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Low Risk</h3>
+                        <h2>{{ low_risk }}</h2>
+                        <p>{{ ((low_risk / total_risk * 100)|round(1)) if total_risk > 0 else 0 }}%</p>
+                    </div>
                 </div>
+            </section>
 
-                <div class="stat-card">
-                    <h3>Medium Risk</h3>
-                    <h2>{{ risk_counts['Medium'] }}</h2>
-                    <p>
-                        {{ ((risk_counts['Medium'] / total_risk * 100)|round(1)) if total_risk > 0 else 0 }}%
-                    </p>
+            <!-- Recent Customers -->
+            <section class="form-card">
+                <div class="section-heading">
+                    <h2>Recent Registered Customers</h2>
+                    <p>Latest five customer registrations.</p>
                 </div>
-
-                <div class="stat-card">
-                    <h3>Low Risk</h3>
-                    <h2>{{ risk_counts['Low'] }}</h2>
-                    <p>
-                        {{ ((risk_counts['Low'] / total_risk * 100)|round(1)) if total_risk > 0 else 0 }}%
-                    </p>
+                {% if recent_customers %}
+                <div style="overflow-x:auto;">
+                    <table style="width:100%; border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for customer in recent_customers %}
+                            <tr>
+                                <td>{{ customer.customer_code }}</td>
+                                <td>{{ customer.full_name }}</td>
+                                <td>{{ customer.email }}</td>
+                                <td>{{ 'Active' if customer.account_status == 'active' else 'Inactive' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- Recent Customers -->
-        <section class="form-card">
-
-            <div class="section-heading">
-                <h2>Recent Registered Customers</h2>
-                <p>Latest five customer registrations.</p>
-            </div>
-
-            {% if recent_customers %}
-
-            <div style="overflow-x:auto;">
-
-                <table style="width:100%; border-collapse:collapse;">
-
-                    <thead>
-                        <tr>
-                            <th>Customer ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {% for customer in recent_customers %}
-
-                        <tr>
-                            <td>{{ customer.customer_code }}</td>
-                            <td>{{ customer.full_name }}</td>
-                            <td>{{ customer.email }}</td>
-
-                            <td>
-                                {{ 'Active' if customer.account_status == 'active' else 'Inactive' }}
-                            </td>
-                        </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            {% else %}
-
+                {% else %}
                 <p>No customers registered yet.</p>
-
-            {% endif %}
-
-        </section>
-
-    </main>
-
-    <footer>
-        Telecom Customer Churn Prediction System
-    </footer>
-
-</div>
-
-<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
-
+                {% endif %}
+            </section>
+        </main>
+        <footer>Telecom Customer Churn Prediction System</footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
 </body>
 </html>
